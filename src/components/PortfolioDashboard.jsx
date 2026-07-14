@@ -19,8 +19,32 @@ import {
   Users,
   Lightbulb,
   Rocket,
+  Webhook,
 } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaSquare } from "react-icons/fa6";
+import {
+  SiReact,
+  SiJavascript,
+  SiTypescript,
+  SiHtml5,
+  SiCss,
+  SiTailwindcss,
+  SiBootstrap,
+  SiNodedotjs,
+  SiExpress,
+  SiDotnet,
+  SiMongodb,
+  SiMysql,
+  SiFirebase,
+  SiSupabase,
+  SiGit,
+  SiGithub,
+  SiPostman,
+  SiVercel,
+  SiWordpress,
+  SiDocker,
+} from "react-icons/si";
+import { TbBrandCSharp } from "react-icons/tb";
 
 /* ---------- small building blocks ---------- */
 
@@ -41,13 +65,13 @@ const Card = ({ children, className = "" }) => (
   </div>
 );
 
-const TechIcon = ({ label, bg, fg = "text-white" }) => (
+const TechIcon = ({ label, icon: Icon, bg, fg = "text-white" }) => (
   <div className="flex flex-col items-center gap-2 w-16 shrink-0">
     <div
-      className={`w-11 h-11 rounded-lg flex items-center justify-center text-xs font-bold ${fg}`}
+      className={`w-11 h-11 rounded-lg flex items-center justify-center ${fg}`}
       style={{ background: bg }}
     >
-      {label.slice(0, 2).toUpperCase()}
+      <Icon size={22} />
     </div>
     <span className="text-[11px] text-slate-400 text-center leading-tight">
       {label}
@@ -110,13 +134,13 @@ const techStack = [
     title: "FRONTEND",
     desc: "Building responsive and interactive UIs",
     items: [
-      { label: "React", bg: "#20232a" },
-      { label: "JavaScript", bg: "#f0db4f", fg: "text-slate-900" },
-      { label: "TypeScript", bg: "#3178c6" },
-      { label: "HTML5", bg: "#e34f26" },
-      { label: "CSS3", bg: "#1572b6" },
-      { label: "Tailwind CSS", bg: "#0ea5e9" },
-      { label: "Bootstrap", bg: "#7952b3" },
+      { label: "React", icon: SiReact, bg: "#20232a" },
+      { label: "JavaScript", icon: SiJavascript, bg: "#f0db4f", fg: "text-slate-900" },
+      { label: "TypeScript", icon: SiTypescript, bg: "#3178c6" },
+      { label: "HTML5", icon: SiHtml5, bg: "#e34f26" },
+      { label: "CSS3", icon: SiCss, bg: "#1572b6" },
+      { label: "Tailwind CSS", icon: SiTailwindcss, bg: "#0ea5e9" },
+      { label: "Bootstrap", icon: SiBootstrap, bg: "#7952b3" },
     ],
   },
   {
@@ -124,11 +148,11 @@ const techStack = [
     title: "BACKEND",
     desc: "Server-side logic and RESTful APIs",
     items: [
-      { label: "Node.js", bg: "#3c873a" },
-      { label: "Express.js", bg: "#1f2937" },
-      { label: "ASP.NET Core", bg: "#5c2d91" },
-      { label: "C#", bg: "#7c3aed" },
-      { label: "REST APIs", bg: "#334155" },
+      { label: "Node.js", icon: SiNodedotjs, bg: "#3c873a" },
+      { label: "Express.js", icon: SiExpress, bg: "#1f2937" },
+      { label: "ASP.NET Core", icon: SiDotnet, bg: "#5c2d91" },
+      { label: "C#", icon: TbBrandCSharp, bg: "#7c3aed" },
+      { label: "REST APIs", icon: Webhook, bg: "#334155" },
     ],
   },
   {
@@ -136,11 +160,11 @@ const techStack = [
     title: "DATABASES",
     desc: "Storing and managing data efficiently",
     items: [
-      { label: "MongoDB", bg: "#116149" },
-      { label: "MySQL", bg: "#4479a1" },
-      { label: "Firebase", bg: "#ffca28", fg: "text-slate-900" },
-      { label: "Supabase", bg: "#3ecf8e", fg: "text-slate-900" },
-      { label: "SQL Server", bg: "#a51e36" },
+      { label: "MongoDB", icon: SiMongodb, bg: "#116149" },
+      { label: "MySQL", icon: SiMysql, bg: "#4479a1" },
+      { label: "Firebase", icon: SiFirebase, bg: "#ffca28", fg: "text-slate-900" },
+      { label: "Supabase", icon: SiSupabase, bg: "#3ecf8e", fg: "text-slate-900" },
+      { label: "SQL Server", icon:FaSquare, bg: "#a51e36" },
     ],
   },
   {
@@ -148,12 +172,12 @@ const techStack = [
     title: "TOOLS & PLATFORMS",
     desc: "Development, deployment and productivity",
     items: [
-      { label: "Git", bg: "#f05033" },
-      { label: "GitHub", bg: "#111827" },
-      { label: "Postman", bg: "#ff6c37" },
-      { label: "Vercel", bg: "#000000" },
-      { label: "WordPress", bg: "#21759b" },
-      { label: "Docker", bg: "#2496ed" },
+      { label: "Git", icon: SiGit, bg: "#f05033" },
+      { label: "GitHub", icon: SiGithub, bg: "#111827" },
+      { label: "Postman", icon: SiPostman, bg: "#ff6c37" },
+      { label: "Vercel", icon: SiVercel, bg: "#000000" },
+      { label: "WordPress", icon: SiWordpress, bg: "#21759b" },
+      { label: "Docker", icon: SiDocker, bg: "#2496ed" },
     ],
   },
 ];
@@ -233,7 +257,7 @@ function LanguageDonut({ data, size = 120, thickness = 16 }) {
 export default function PortfolioDashboard() {
   return (
     <div className="min-h-screen bg-slate-950 p-6">
-      <div className="max-w-6xl mx-auto space-y-4">
+      <div className="w-full max-w-[1800px] mx-auto p-6 space-y-4">
         {/* Hero */}
         <Card className="relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-center gap-6">
