@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   GraduationCap,
   Briefcase,
@@ -20,8 +20,11 @@ import {
   Lightbulb,
   Rocket,
   Webhook,
+  Database,
+  Sun,
+  Moon,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaSquare } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import {
   SiReact,
   SiJavascript,
@@ -46,6 +49,31 @@ import {
 } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
 
+/* ---------- theme ---------- */
+
+const THEMES = {
+  dark: {
+    "--bg": "#020617",
+    "--card-bg": "rgba(15,23,42,0.6)",
+    "--border": "#1e293b",
+    "--border-soft": "#334155",
+    "--text-primary": "#f1f5f9",
+    "--text-secondary": "#cbd5e1",
+    "--text-muted": "#64748b",
+    "--text-faint": "#475569",
+  },
+  light: {
+    "--bg": "#f1f5f9",
+    "--card-bg": "rgba(255,255,255,0.85)",
+    "--border": "#e2e8f0",
+    "--border-soft": "#cbd5e1",
+    "--text-primary": "#0f172a",
+    "--text-secondary": "#334155",
+    "--text-muted": "#64748b",
+    "--text-faint": "#94a3b8",
+  },
+};
+
 /* ---------- small building blocks ---------- */
 
 const CardTitle = ({ icon: Icon, children, color = "text-violet-400" }) => (
@@ -59,7 +87,7 @@ const CardTitle = ({ icon: Icon, children, color = "text-violet-400" }) => (
 
 const Card = ({ children, className = "" }) => (
   <div
-    className={`bg-slate-900/60 border border-slate-800 rounded-xl p-5 ${className}`}
+    className={`bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-5 ${className}`}
   >
     {children}
   </div>
@@ -73,18 +101,18 @@ const TechIcon = ({ label, icon: Icon, bg, fg = "text-white" }) => (
     >
       <Icon size={22} />
     </div>
-    <span className="text-[11px] text-slate-400 text-center leading-tight">
+    <span className="text-[11px] text-[var(--text-muted)] text-center leading-tight">
       {label}
     </span>
   </div>
 );
 
 const TechRow = ({ color, title, desc, items }) => (
-  <div className="flex gap-4 py-4 border-b border-slate-800 last:border-b-0">
+  <div className="flex gap-4 py-4 border-b border-[var(--border)] last:border-b-0">
     <div className="w-1 rounded-full shrink-0" style={{ background: color }} />
     <div className="w-44 shrink-0">
-      <p className="text-sm font-semibold text-slate-100">{title}</p>
-      <p className="text-xs text-slate-500 mt-0.5 leading-snug">{desc}</p>
+      <p className="text-sm font-semibold text-[var(--text-primary)]">{title}</p>
+      <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-snug">{desc}</p>
     </div>
     <div className="flex gap-5 overflow-x-auto">
       {items.map((it) => (
@@ -122,10 +150,30 @@ const aboutMe = [
 ];
 
 const connect = [
-  { icon: Mail, label: "nayabmemon2002@gmail.com", accent: "border-red-500/40" },
-  { icon: FaLinkedin, label: "linkedin.com/in/nayab-nisarahmed", accent: "border-blue-500/40" },
-  { icon: FaGithub, label: "github.com/nayab-nisar", accent: "border-slate-500/40" },
-  { icon: Triangle, label: "nayab-nisarportfolio-web.vercel.app", accent: "border-slate-500/40" },
+  {
+    icon: Mail,
+    label: "nayabmemon2002@gmail.com",
+    href: "mailto:nayabmemon2002@gmail.com",
+    accent: "border-red-500/40",
+  },
+  {
+    icon: FaLinkedin,
+    label: "linkedin.com/in/nayab-nisarahmed",
+    href: "https://linkedin.com/in/nayab-nisarahmed",
+    accent: "border-blue-500/40",
+  },
+  {
+    icon: FaGithub,
+    label: "github.com/nayab-nisar",
+    href: "https://github.com/nayab-nisar",
+    accent: "border-slate-500/40",
+  },
+  {
+    icon: Triangle,
+    label: "nayab-nisarportfolio-web.vercel.app",
+    href: "https://nayab-nisarportfolio-web.vercel.app",
+    accent: "border-slate-500/40",
+  },
 ];
 
 const techStack = [
@@ -164,7 +212,7 @@ const techStack = [
       { label: "MySQL", icon: SiMysql, bg: "#4479a1" },
       { label: "Firebase", icon: SiFirebase, bg: "#ffca28", fg: "text-slate-900" },
       { label: "Supabase", icon: SiSupabase, bg: "#3ecf8e", fg: "text-slate-900" },
-      { label: "SQL Server", icon:FaSquare, bg: "#a51e36" },
+      { label: "SQL Server", icon: Database, bg: "#a51e36" },
     ],
   },
   {
@@ -255,8 +303,23 @@ function LanguageDonut({ data, size = 120, thickness = 16 }) {
 /* ---------- main component ---------- */
 
 export default function PortfolioDashboard() {
+  const [isDark, setIsDark] = useState(true);
+  const themeVars = isDark ? THEMES.dark : THEMES.light;
+
   return (
-    <div className="min-h-screen bg-slate-950 p-6">
+    <div
+      className="min-h-screen bg-[var(--bg)] transition-colors duration-300"
+      style={themeVars}
+    >
+      {/* Theme toggle */}
+      <button
+        onClick={() => setIsDark((v) => !v)}
+        aria-label="Toggle theme"
+        className="fixed top-4 right-4 z-50 w-10 h-10 rounded-full flex items-center justify-center border bg-[var(--card-bg)] border-[var(--border)] text-[var(--text-primary)] hover:opacity-80 transition"
+      >
+        {isDark ? <Sun size={18} /> : <Moon size={18} />}
+      </button>
+
       <div className="w-full max-w-[1800px] mx-auto p-6 space-y-4">
         {/* Hero */}
         <Card className="relative overflow-hidden">
@@ -266,21 +329,21 @@ export default function PortfolioDashboard() {
                 <img
                   src="https://placehold.co/200x200/1e293b/94a3b8?text=Photo"
                   alt="Nayab Nisar"
-                  className="w-full h-full rounded-full object-cover border-4 border-slate-950"
+                  className="w-full h-full rounded-full object-cover border-4 border-[var(--bg)]"
                 />
               </div>
-              <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-slate-950" />
+              <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[var(--bg)]" />
             </div>
 
             <div className="text-center md:text-left">
-              <h1 className="text-3xl font-bold text-white">
+              <h1 className="text-3xl font-bold text-[var(--text-primary)]">
                 Hi 👋, I'm <span className="text-violet-400">Nayab Nisar</span>
               </h1>
-              <p className="mt-2 text-slate-200 font-medium">
+              <p className="mt-2 text-[var(--text-primary)] font-medium">
                 🚀 Software Engineer &nbsp;|&nbsp; Full Stack Developer &nbsp;|&nbsp;
                 MERN Stack Developer
               </p>
-              <p className="mt-3 text-sm text-slate-400 max-w-xl">
+              <p className="mt-3 text-sm text-[var(--text-muted)] max-w-xl">
                 I build scalable web applications, enterprise software, and
                 modern digital experiences using MERN, React, Node.js,
                 ASP.NET Core, and WordPress.
@@ -298,7 +361,7 @@ export default function PortfolioDashboard() {
               </CardTitle>
               <ul className="space-y-3">
                 {aboutMe.map((item, i) => (
-                  <li key={i} className="flex gap-2 text-sm text-slate-300">
+                  <li key={i} className="flex gap-2 text-sm text-[var(--text-secondary)]">
                     <item.icon size={14} className="text-violet-400 mt-0.5 shrink-0" />
                     <span>{item.text}</span>
                   </li>
@@ -314,8 +377,10 @@ export default function PortfolioDashboard() {
                 {connect.map((c) => (
                   <a
                     key={c.label}
-                    href="#"
-                    className={`flex items-center gap-3 text-sm text-slate-200 border ${c.accent} rounded-lg px-3 py-2 hover:bg-slate-800/50 transition`}
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center gap-3 text-sm text-[var(--text-primary)] border ${c.accent} rounded-lg px-3 py-2 hover:bg-slate-500/10 transition`}
                   >
                     <c.icon size={16} />
                     <span className="truncate">{c.label}</span>
@@ -345,29 +410,29 @@ export default function PortfolioDashboard() {
                 </CardTitle>
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div>
-                    <p className="text-2xl font-bold text-white">342</p>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-2xl font-bold text-[var(--text-primary)]">342</p>
+                    <p className="text-[11px] text-[var(--text-muted)] mt-1">
                       Total Contributions
                     </p>
-                    <p className="text-[10px] text-slate-600">All Time</p>
+                    <p className="text-[10px] text-[var(--text-faint)]">All Time</p>
                   </div>
                   <div>
                     <div className="flex items-center justify-center gap-1 text-2xl font-bold text-orange-400">
                       5 <Flame size={18} />
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-[11px] text-[var(--text-muted)] mt-1">
                       Current Streak
                     </p>
-                    <p className="text-[10px] text-slate-600">Jun 28 – Jul 2</p>
+                    <p className="text-[10px] text-[var(--text-faint)]">Jun 28 – Jul 2</p>
                   </div>
                   <div>
                     <div className="flex items-center justify-center gap-1 text-2xl font-bold text-amber-400">
                       30 <Trophy size={18} />
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-[11px] text-[var(--text-muted)] mt-1">
                       Longest Streak
                     </p>
-                    <p className="text-[10px] text-slate-600">Apr 28 – May 21</p>
+                    <p className="text-[10px] text-[var(--text-faint)]">Apr 28 – May 21</p>
                   </div>
                 </div>
               </Card>
@@ -382,11 +447,11 @@ export default function PortfolioDashboard() {
                       key={s.label}
                       className="flex items-center justify-between text-sm"
                     >
-                      <span className="flex items-center gap-2 text-slate-400">
+                      <span className="flex items-center gap-2 text-[var(--text-muted)]">
                         <s.icon size={14} />
                         {s.label}
                       </span>
-                      <span className="text-slate-100 font-medium">
+                      <span className="text-[var(--text-primary)] font-medium">
                         {s.value}
                       </span>
                     </li>
@@ -407,10 +472,10 @@ export default function PortfolioDashboard() {
                           className="w-2.5 h-2.5 rounded-sm shrink-0"
                           style={{ background: l.color }}
                         />
-                        <span className="text-slate-300 w-20 truncate">
+                        <span className="text-[var(--text-secondary)] w-20 truncate">
                           {l.name}
                         </span>
-                        <span className="text-slate-500">{l.pct}%</span>
+                        <span className="text-[var(--text-muted)]">{l.pct}%</span>
                       </li>
                     ))}
                   </ul>
@@ -430,7 +495,7 @@ export default function PortfolioDashboard() {
               {askMeAbout.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs text-slate-300 border border-slate-700 rounded-md px-2.5 py-1"
+                  className="text-xs text-[var(--text-secondary)] border border-[var(--border-soft)] rounded-md px-2.5 py-1"
                 >
                   {tag}
                 </span>
@@ -444,8 +509,8 @@ export default function PortfolioDashboard() {
             </CardTitle>
             <ul className="space-y-2.5">
               {leadership.map((l, i) => (
-                <li key={i} className="flex gap-2 text-sm text-slate-300">
-                  <span className="text-slate-600 mt-1.5 w-1 h-1 rounded-full bg-slate-500 shrink-0" />
+                <li key={i} className="flex gap-2 text-sm text-[var(--text-secondary)]">
+                  <span className="mt-1.5 w-1 h-1 rounded-full bg-[var(--text-faint)] shrink-0" />
                   <span>{l}</span>
                 </li>
               ))}
@@ -457,7 +522,7 @@ export default function PortfolioDashboard() {
               WHAT I ENJOY
             </CardTitle>
             <div className="flex items-start gap-3">
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                 I enjoy building products that combine clean UI, strong
                 backend logic, and real-world impact — whether it's a
                 collaborative coding platform, a full-stack MERN application,
