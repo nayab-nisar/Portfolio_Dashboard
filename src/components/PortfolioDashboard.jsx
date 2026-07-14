@@ -1,0 +1,453 @@
+import React from "react";
+import {
+  GraduationCap,
+  Briefcase,
+  Globe2,
+  Zap,
+  Wrench,
+  TrendingUp,
+  Mail,
+  Triangle,
+  BarChart3,
+  Star,
+  GitCommit,
+  GitPullRequest,
+  FolderGit2,
+  Flame,
+  Trophy,
+  MessageCircle,
+  Users,
+  Lightbulb,
+  Rocket,
+} from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+
+/* ---------- small building blocks ---------- */
+
+const CardTitle = ({ icon: Icon, children, color = "text-violet-400" }) => (
+  <div className="flex items-center gap-2 mb-4">
+    <Icon size={16} className={color} />
+    <h3 className={`text-sm font-semibold tracking-wide ${color}`}>
+      {children}
+    </h3>
+  </div>
+);
+
+const Card = ({ children, className = "" }) => (
+  <div
+    className={`bg-slate-900/60 border border-slate-800 rounded-xl p-5 ${className}`}
+  >
+    {children}
+  </div>
+);
+
+const TechIcon = ({ label, bg, fg = "text-white" }) => (
+  <div className="flex flex-col items-center gap-2 w-16 shrink-0">
+    <div
+      className={`w-11 h-11 rounded-lg flex items-center justify-center text-xs font-bold ${fg}`}
+      style={{ background: bg }}
+    >
+      {label.slice(0, 2).toUpperCase()}
+    </div>
+    <span className="text-[11px] text-slate-400 text-center leading-tight">
+      {label}
+    </span>
+  </div>
+);
+
+const TechRow = ({ color, title, desc, items }) => (
+  <div className="flex gap-4 py-4 border-b border-slate-800 last:border-b-0">
+    <div className="w-1 rounded-full shrink-0" style={{ background: color }} />
+    <div className="w-44 shrink-0">
+      <p className="text-sm font-semibold text-slate-100">{title}</p>
+      <p className="text-xs text-slate-500 mt-0.5 leading-snug">{desc}</p>
+    </div>
+    <div className="flex gap-5 overflow-x-auto">
+      {items.map((it) => (
+        <TechIcon key={it.label} {...it} />
+      ))}
+    </div>
+  </div>
+);
+
+/* ---------- data ---------- */
+
+const aboutMe = [
+  {
+    icon: GraduationCap,
+    text: "B.E. in Software Engineering from Mehran University of Engineering & Technology (MUET)",
+  },
+  {
+    icon: GraduationCap,
+    text: "Currently pursuing M.E. in Computer Networking at NED University of Engineering & Technology",
+  },
+  { icon: Briefcase, text: "Working as a Software Developer at Algorithm Consulting" },
+  { icon: Globe2, text: "Experienced in MERN Stack, React.js, Node.js, ASP.NET Core, and WordPress" },
+  {
+    icon: Zap,
+    text: "Passionate about building scalable, high-performance web applications and client-facing production software",
+  },
+  {
+    icon: Wrench,
+    text: "Strong interest in full stack development, APIs, backend systems, databases, modern UI development, and enterprise solutions",
+  },
+  {
+    icon: TrendingUp,
+    text: "Also experienced in SEO optimization, analytics, reporting systems, and industrial software platforms",
+  },
+];
+
+const connect = [
+  { icon: Mail, label: "nayabmemon2002@gmail.com", accent: "border-red-500/40" },
+  { icon: FaLinkedin, label: "linkedin.com/in/nayab-nisarahmed", accent: "border-blue-500/40" },
+  { icon: FaGithub, label: "github.com/nayab-nisar", accent: "border-slate-500/40" },
+  { icon: Triangle, label: "nayab-nisarportfolio-web.vercel.app", accent: "border-slate-500/40" },
+];
+
+const techStack = [
+  {
+    color: "#22c55e",
+    title: "FRONTEND",
+    desc: "Building responsive and interactive UIs",
+    items: [
+      { label: "React", bg: "#20232a" },
+      { label: "JavaScript", bg: "#f0db4f", fg: "text-slate-900" },
+      { label: "TypeScript", bg: "#3178c6" },
+      { label: "HTML5", bg: "#e34f26" },
+      { label: "CSS3", bg: "#1572b6" },
+      { label: "Tailwind CSS", bg: "#0ea5e9" },
+      { label: "Bootstrap", bg: "#7952b3" },
+    ],
+  },
+  {
+    color: "#3b82f6",
+    title: "BACKEND",
+    desc: "Server-side logic and RESTful APIs",
+    items: [
+      { label: "Node.js", bg: "#3c873a" },
+      { label: "Express.js", bg: "#1f2937" },
+      { label: "ASP.NET Core", bg: "#5c2d91" },
+      { label: "C#", bg: "#7c3aed" },
+      { label: "REST APIs", bg: "#334155" },
+    ],
+  },
+  {
+    color: "#a855f7",
+    title: "DATABASES",
+    desc: "Storing and managing data efficiently",
+    items: [
+      { label: "MongoDB", bg: "#116149" },
+      { label: "MySQL", bg: "#4479a1" },
+      { label: "Firebase", bg: "#ffca28", fg: "text-slate-900" },
+      { label: "Supabase", bg: "#3ecf8e", fg: "text-slate-900" },
+      { label: "SQL Server", bg: "#a51e36" },
+    ],
+  },
+  {
+    color: "#ef4444",
+    title: "TOOLS & PLATFORMS",
+    desc: "Development, deployment and productivity",
+    items: [
+      { label: "Git", bg: "#f05033" },
+      { label: "GitHub", bg: "#111827" },
+      { label: "Postman", bg: "#ff6c37" },
+      { label: "Vercel", bg: "#000000" },
+      { label: "WordPress", bg: "#21759b" },
+      { label: "Docker", bg: "#2496ed" },
+    ],
+  },
+];
+
+const overallStats = [
+  { icon: Star, label: "Total Stars Earned", value: "17" },
+  { icon: GitCommit, label: "Total Commits", value: "420+" },
+  { icon: GitPullRequest, label: "Total PRs", value: "28" },
+  { icon: FolderGit2, label: "Repositories", value: "30+" },
+];
+
+const languages = [
+  { name: "JavaScript", pct: 46.7, color: "#f0db4f" },
+  { name: "TypeScript", pct: 20.1, color: "#3178c6" },
+  { name: "C#", pct: 12.4, color: "#7c3aed" },
+  { name: "HTML", pct: 8.7, color: "#e34f26" },
+  { name: "CSS", pct: 6.3, color: "#2563eb" },
+  { name: "Other", pct: 5.8, color: "#94a3b8" },
+];
+
+const askMeAbout = [
+  "MERN Stack",
+  "React.js",
+  "Node.js",
+  "MongoDB",
+  "ASP.NET Core",
+  "C#",
+  "WordPress",
+  "APIs",
+  "Tailwind CSS",
+  "SQL / MySQL",
+  "Full Stack Development",
+];
+
+const leadership = [
+  "IEEE MUET — Ambassador & Organizing Council Member",
+  "Google Developer Student Club (GDSC) — Management Team Member",
+  "Software Engineering Society (SES) — Organizing Council Member",
+  "ICEEE MUET SZAB (ATS) — Ambassador",
+];
+
+/* ---------- donut chart (pure SVG, no deps) ---------- */
+
+function LanguageDonut({ data, size = 120, thickness = 16 }) {
+  const radius = (size - thickness) / 2;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+      <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
+        {data.map((d) => {
+          const dash = (d.pct / 100) * circumference;
+          const circle = (
+            <circle
+              key={d.name}
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              fill="none"
+              stroke={d.color}
+              strokeWidth={thickness}
+              strokeDasharray={`${dash} ${circumference - dash}`}
+              strokeDashoffset={-offset}
+            />
+          );
+          offset += dash;
+          return circle;
+        })}
+      </g>
+    </svg>
+  );
+}
+
+/* ---------- main component ---------- */
+
+export default function PortfolioDashboard() {
+  return (
+    <div className="min-h-screen bg-slate-950 p-6">
+      <div className="max-w-6xl mx-auto space-y-4">
+        {/* Hero */}
+        <Card className="relative overflow-hidden">
+          <div className="flex flex-col md:flex-row items-center gap-6">
+            <div className="relative shrink-0">
+              <div className="w-28 h-28 rounded-full p-[3px] bg-gradient-to-br from-violet-500 to-blue-400">
+                <img
+                  src="https://placehold.co/200x200/1e293b/94a3b8?text=Photo"
+                  alt="Nayab Nisar"
+                  className="w-full h-full rounded-full object-cover border-4 border-slate-950"
+                />
+              </div>
+              <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-slate-950" />
+            </div>
+
+            <div className="text-center md:text-left">
+              <h1 className="text-3xl font-bold text-white">
+                Hi 👋, I'm <span className="text-violet-400">Nayab Nisar</span>
+              </h1>
+              <p className="mt-2 text-slate-200 font-medium">
+                🚀 Software Engineer &nbsp;|&nbsp; Full Stack Developer &nbsp;|&nbsp;
+                MERN Stack Developer
+              </p>
+              <p className="mt-3 text-sm text-slate-400 max-w-xl">
+                I build scalable web applications, enterprise software, and
+                modern digital experiences using MERN, React, Node.js,
+                ASP.NET Core, and WordPress.
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {/* Left column */}
+          <div className="space-y-4 lg:col-span-1">
+            <Card>
+              <CardTitle icon={Users} color="text-violet-400">
+                ABOUT ME
+              </CardTitle>
+              <ul className="space-y-3">
+                {aboutMe.map((item, i) => (
+                  <li key={i} className="flex gap-2 text-sm text-slate-300">
+                    <item.icon size={14} className="text-violet-400 mt-0.5 shrink-0" />
+                    <span>{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+
+            <Card>
+              <CardTitle icon={Mail} color="text-violet-400">
+                CONNECT WITH ME
+              </CardTitle>
+              <div className="space-y-2">
+                {connect.map((c) => (
+                  <a
+                    key={c.label}
+                    href="#"
+                    className={`flex items-center gap-3 text-sm text-slate-200 border ${c.accent} rounded-lg px-3 py-2 hover:bg-slate-800/50 transition`}
+                  >
+                    <c.icon size={16} />
+                    <span className="truncate">{c.label}</span>
+                  </a>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          {/* Right column */}
+          <div className="space-y-4 lg:col-span-2">
+            <Card>
+              <CardTitle icon={Wrench} color="text-blue-400">
+                TECH STACK
+              </CardTitle>
+              <div>
+                {techStack.map((row) => (
+                  <TechRow key={row.title} {...row} />
+                ))}
+              </div>
+            </Card>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Card>
+                <CardTitle icon={BarChart3} color="text-violet-400">
+                  GITHUB STATS
+                </CardTitle>
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  <div>
+                    <p className="text-2xl font-bold text-white">342</p>
+                    <p className="text-[11px] text-slate-500 mt-1">
+                      Total Contributions
+                    </p>
+                    <p className="text-[10px] text-slate-600">All Time</p>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-1 text-2xl font-bold text-orange-400">
+                      5 <Flame size={18} />
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-1">
+                      Current Streak
+                    </p>
+                    <p className="text-[10px] text-slate-600">Jun 28 – Jul 2</p>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-1 text-2xl font-bold text-amber-400">
+                      30 <Trophy size={18} />
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-1">
+                      Longest Streak
+                    </p>
+                    <p className="text-[10px] text-slate-600">Apr 28 – May 21</p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card>
+                <h3 className="text-sm font-semibold text-blue-400 mb-4">
+                  Overall Stats
+                </h3>
+                <ul className="space-y-3">
+                  {overallStats.map((s) => (
+                    <li
+                      key={s.label}
+                      className="flex items-center justify-between text-sm"
+                    >
+                      <span className="flex items-center gap-2 text-slate-400">
+                        <s.icon size={14} />
+                        {s.label}
+                      </span>
+                      <span className="text-slate-100 font-medium">
+                        {s.value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+
+              <Card>
+                <h3 className="text-sm font-semibold text-blue-400 mb-4">
+                  Top Languages
+                </h3>
+                <div className="flex items-center gap-4">
+                  <LanguageDonut data={languages} />
+                  <ul className="space-y-1.5 text-xs">
+                    {languages.map((l) => (
+                      <li key={l.name} className="flex items-center gap-2">
+                        <span
+                          className="w-2.5 h-2.5 rounded-sm shrink-0"
+                          style={{ background: l.color }}
+                        />
+                        <span className="text-slate-300 w-20 truncate">
+                          {l.name}
+                        </span>
+                        <span className="text-slate-500">{l.pct}%</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom row */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card>
+            <CardTitle icon={MessageCircle} color="text-blue-400">
+              ASK ME ABOUT
+            </CardTitle>
+            <div className="flex flex-wrap gap-2">
+              {askMeAbout.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs text-slate-300 border border-slate-700 rounded-md px-2.5 py-1"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </Card>
+
+          <Card>
+            <CardTitle icon={Globe2} color="text-blue-400">
+              COMMUNITY & LEADERSHIP
+            </CardTitle>
+            <ul className="space-y-2.5">
+              {leadership.map((l, i) => (
+                <li key={i} className="flex gap-2 text-sm text-slate-300">
+                  <span className="text-slate-600 mt-1.5 w-1 h-1 rounded-full bg-slate-500 shrink-0" />
+                  <span>{l}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <Card>
+            <CardTitle icon={Lightbulb} color="text-fuchsia-400">
+              WHAT I ENJOY
+            </CardTitle>
+            <div className="flex items-start gap-3">
+              <p className="text-sm text-slate-300 leading-relaxed">
+                I enjoy building products that combine clean UI, strong
+                backend logic, and real-world impact — whether it's a
+                collaborative coding platform, a full-stack MERN application,
+                an enterprise software system, or a client-focused web
+                solution.
+              </p>
+              <Rocket
+                size={40}
+                className="text-fuchsia-400 shrink-0 hidden sm:block"
+              />
+            </div>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

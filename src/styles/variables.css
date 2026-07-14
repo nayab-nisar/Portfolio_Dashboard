@@ -1,0 +1,39 @@
+:root {
+
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --card2:#f0f2f8;
+
+  --text:#111827;
+  --text2:#6b7280;
+
+  --primary:#7c4dff;
+  --secondary:#3b82f6;
+
+  --border:#d7dce5;
+
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+[data-theme="dark"]{
+
+  --bg:#060b17;
+
+  --card:#101827;
+
+  --card2:#0d1422;
+
+  --text:#ffffff;
+
+  --text2:#b8c1d9;
+
+  --primary:#8b5cf6;
+
+  --secondary:#4da3ff;
+
+  --border:#263043;
+
+  --shadow:0 12px 30px rgba(0,0,0,.45);
+
+}
