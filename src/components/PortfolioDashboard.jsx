@@ -49,7 +49,6 @@ import {
 } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
 
-/* ---------- theme ---------- */
 
 const THEMES = {
   dark: {
@@ -74,7 +73,6 @@ const THEMES = {
   },
 };
 
-/* ---------- small building blocks ---------- */
 
 const CardTitle = ({ icon: Icon, children, color = "text-violet-400" }) => (
   <div className="flex items-center gap-2 mb-4">
@@ -267,7 +265,6 @@ const leadership = [
   "ICEEE MUET SZAB (ATS) — Ambassador",
 ];
 
-/* ---------- donut chart (pure SVG, no deps) ---------- */
 
 function LanguageDonut({ data, size = 120, thickness = 16 }) {
   const radius = (size - thickness) / 2;
@@ -300,7 +297,6 @@ function LanguageDonut({ data, size = 120, thickness = 16 }) {
   );
 }
 
-/* ---------- main component ---------- */
 
 export default function PortfolioDashboard() {
   const [isDark, setIsDark] = useState(true);
@@ -321,7 +317,7 @@ export default function PortfolioDashboard() {
       </button>
 
       <div className="w-full max-w-[1800px] mx-auto p-6 space-y-4">
-        {/* Hero */}
+    
         <Card className="relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-center gap-6">
             <div className="relative shrink-0">
@@ -353,7 +349,7 @@ export default function PortfolioDashboard() {
         </Card>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {/* Left column */}
+         
           <div className="space-y-4 lg:col-span-1">
             <Card>
               <CardTitle icon={Users} color="text-violet-400">
@@ -390,7 +386,6 @@ export default function PortfolioDashboard() {
             </Card>
           </div>
 
-          {/* Right column */}
           <div className="space-y-4 lg:col-span-2">
             <Card>
               <CardTitle icon={Wrench} color="text-blue-400">
