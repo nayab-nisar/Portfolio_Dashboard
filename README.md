@@ -14,6 +14,10 @@ Portfolio Dashboard is designed with a focus on:
 * Responsive layout for different screen sizes
 * Reusable React components
 * Smooth and interactive user experience
+  
+## 📸 Screenshot
+
+<img width="2560" height="1380" alt="image" src="https://github.com/user-attachments/assets/bfeec96f-e0b5-489b-a8cc-f46b6125c592" />
 
 ## Built With
 
