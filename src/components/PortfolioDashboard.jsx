@@ -31,6 +31,7 @@ import {
   SiTypescript,
   SiHtml5,
   SiCss,
+  SiNextdotjs,
   SiTailwindcss,
   SiBootstrap,
   SiNodedotjs,
@@ -92,13 +93,14 @@ const Card = ({ children, className = "" }) => (
 );
 
 const TechIcon = ({ label, icon: Icon, bg, fg = "text-white" }) => (
-  <div className="flex flex-col items-center gap-2 w-16 shrink-0">
+  <div className="flex flex-col items-center gap-2 w-1/4 sm:w-20">
     <div
       className={`w-11 h-11 rounded-lg flex items-center justify-center ${fg}`}
       style={{ background: bg }}
     >
       <Icon size={22} />
     </div>
+
     <span className="text-[11px] text-[var(--text-muted)] text-center leading-tight">
       {label}
     </span>
@@ -112,7 +114,7 @@ const TechRow = ({ color, title, desc, items }) => (
       <p className="text-sm font-semibold text-[var(--text-primary)]">{title}</p>
       <p className="text-xs text-[var(--text-muted)] mt-0.5 leading-snug">{desc}</p>
     </div>
-    <div className="flex gap-5 overflow-x-auto">
+     <div className="grid grid-cols-4 sm:flex sm:flex-wrap gap-4 flex-1">
       {items.map((it) => (
         <TechIcon key={it.label} {...it} />
       ))}
@@ -180,14 +182,49 @@ const techStack = [
     title: "FRONTEND",
     desc: "Building responsive and interactive UIs",
     items: [
-      { label: "React", icon: SiReact, bg: "#20232a" },
-      { label: "JavaScript", icon: SiJavascript, bg: "#f0db4f", fg: "text-slate-900" },
-      { label: "TypeScript", icon: SiTypescript, bg: "#3178c6" },
-      { label: "HTML5", icon: SiHtml5, bg: "#e34f26" },
-      { label: "CSS3", icon: SiCss, bg: "#1572b6" },
-      { label: "Tailwind CSS", icon: SiTailwindcss, bg: "#0ea5e9" },
-      { label: "Bootstrap", icon: SiBootstrap, bg: "#7952b3" },
-    ],
+ {
+  label: "HTML5",
+  icon: SiHtml5,
+  bg: "#E34F26",
+},
+{
+  label: "CSS3",
+  icon: SiCss,
+  bg: "#1572B6",
+},
+{
+  label: "Tailwind CSS",
+  icon: SiTailwindcss,
+  bg: "#06B6D4",
+},
+{
+  label: "Bootstrap",
+  icon: SiBootstrap,
+  bg: "#7952B3",
+},
+{
+  label: "JavaScript",
+  icon: SiJavascript,
+  bg: "#F7DF1E",
+  fg: "text-slate-900",
+},
+{
+  label: "TypeScript",
+  icon: SiTypescript,
+  bg: "#3178C6",
+},
+{
+  label: "React",
+  icon: SiReact,
+  bg: "#61DAFB",
+  fg: "text-slate-900",
+},
+{
+  label: "Next.js",
+  icon: SiNextdotjs,
+  bg: "#000000",
+},
+   ],
   },
   {
     color: "#3b82f6",
@@ -249,6 +286,7 @@ const askMeAbout = [
   "React.js",
   "Node.js",
   "MongoDB",
+  "Next JS",
   "ASP.NET Core",
   "C#",
   "WordPress",
